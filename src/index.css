@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-primary: #006B32;
+  --color-brand-deep: #004D26;
+  --color-brand-fresh: #32A852;
+  --color-brand-lime: #83C900;
+  --color-brand-accent: #F28C00;
+  --color-brand-soft: #F4FAF3;
+  --color-brand-ink: #24352B;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Poppins", "Inter", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: var(--color-brand-ink);
+    background-color: #ffffff;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-slow-spin {
+  animation: slowSpin 26s linear infinite;
+}
+
+.leaf-grid-pattern {
+  background-image: radial-gradient(rgba(0, 107, 50, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.brand-gradient {
+  background: linear-gradient(135deg, #004D26 0%, #006B32 58%, #32A852 100%);
+}
+
+.soft-green-gradient {
+  background: linear-gradient(180deg, #F4FAF3 0%, #FFFFFF 100%);
+}
