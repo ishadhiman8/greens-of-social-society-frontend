@@ -18,6 +18,8 @@ import {
   Upload,
   Award,
   KeyRound,
+  Eye,
+  EyeOff,
 } from 'lucide-react';
 import PageMeta from '../components/PageMeta';
 import ProgramIllustration from '../components/ProgramIllustration';
@@ -126,6 +128,7 @@ export default function AdminPage() {
 
   // Login form state
   const [loginForm, setLoginForm] = useState({ username: '', password: '' });
+  const [showLoginPassword, setShowLoginPassword] = useState(false);
   const [loginError, setLoginError] = useState('');
   const [loggingIn, setLoggingIn] = useState(false);
 
@@ -1058,15 +1061,30 @@ export default function AdminPage() {
                   <label htmlFor="admin-pass" className="block text-sm font-semibold text-[#004D26]">
                     Password
                   </label>
-                  <input
-                    id="admin-pass"
-                    type="password"
-                    required
-                    value={loginForm.password}
-                    onChange={(e) => setLoginForm((p) => ({ ...p, password: e.target.value }))}
-                    placeholder="Enter admin password"
-                    className="mt-1.5 w-full rounded-xl border border-[#006B32]/20 px-4 py-2.5 text-sm outline-none focus:border-[#006B32] focus:ring-2 focus:ring-[#32A852]/25"
-                  />
+                  <div className="relative mt-1.5">
+                    <input
+                      id="admin-pass"
+                      type={showLoginPassword ? 'text' : 'password'}
+                      required
+                      value={loginForm.password}
+                      onChange={(e) => setLoginForm((p) => ({ ...p, password: e.target.value }))}
+                      placeholder="Enter admin password"
+                      className="w-full rounded-xl border border-[#006B32]/20 py-2.5 pl-4 pr-11 text-sm outline-none focus:border-[#006B32] focus:ring-2 focus:ring-[#32A852]/25"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowLoginPassword((prev) => !prev)}
+                      aria-label={showLoginPassword ? 'Hide password' : 'Show password'}
+                      aria-pressed={showLoginPassword}
+                      className="absolute inset-y-0 right-0 flex items-center px-3 text-[#006B32]/70 transition hover:text-[#004D26] cursor-pointer"
+                    >
+                      {showLoginPassword ? (
+                        <EyeOff className="h-4 w-4" />
+                      ) : (
+                        <Eye className="h-4 w-4" />
+                      )}
+                    </button>
+                  </div>
                 </div>
 
                 {loginError && (
