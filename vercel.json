@@ -3,7 +3,19 @@
   "version": 2,
   "rewrites": [
     {
-      "source": "/((?!assets/|photos/|favicon\\.png|logo\\.png|robots\\.txt).*)",
+      "source": "/api/(.*)",
+      "destination": "https://greens-of-social-society-backend.vercel.app/api/$1"
+    },
+    {
+      "source": "/upload/(.*)",
+      "destination": "https://greens-of-social-society-backend.vercel.app/upload/$1"
+    },
+    {
+      "source": "/uploads/(.*)",
+      "destination": "https://greens-of-social-society-backend.vercel.app/uploads/$1"
+    },
+    {
+      "source": "/((?!api/|upload/|uploads/|assets/|photos/|favicon\\.png|logo\\.png|robots\\.txt).*)",
       "destination": "/index.html"
     }
   ]
