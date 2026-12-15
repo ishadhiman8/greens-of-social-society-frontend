@@ -11,6 +11,7 @@ import {
   Copy,
   Check,
   Info,
+  Globe,
 } from 'lucide-react';
 import PageMeta from '../components/PageMeta';
 import SectionHeader from '../components/SectionHeader';
@@ -223,6 +224,17 @@ export default function ContactPage() {
               >
                 {ORG_INFO.email}
               </a>
+              <p className="mt-2 flex items-center gap-1.5 text-xs font-semibold text-[#004D26]">
+                <Globe className="h-3.5 w-3.5 shrink-0 text-[#F28C00]" />
+                <a
+                  href={ORG_INFO.website}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#F28C00] hover:underline"
+                >
+                  {ORG_INFO.domain}
+                </a>
+              </p>
               <p className="mt-2 flex items-start gap-1.5 text-[11px] leading-relaxed text-[#24352B]/70">
                 <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#F28C00]" />
                 <span>{ORG_INFO.posterEmailNote}</span>

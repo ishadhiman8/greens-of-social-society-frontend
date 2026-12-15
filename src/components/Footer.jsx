@@ -148,6 +148,17 @@ export default function Footer() {
                   <span>{ORG_INFO.email}</span>
                 </a>
               </li>
+              <li>
+                <a
+                  href={ORG_INFO.website}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2.5 transition hover:text-[#83C900]"
+                >
+                  <Globe className="h-4 w-4 shrink-0 text-[#F28C00]" />
+                  <span>{ORG_INFO.domain}</span>
+                </a>
+              </li>
             </ul>
             <p className="mt-4 rounded-lg bg-white/10 p-2.5 text-[11px] leading-relaxed text-white/75">
               Note: Official social media links are omitted until verified URLs are provided.
