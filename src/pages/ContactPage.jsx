@@ -3,14 +3,12 @@ import { useSearchParams } from 'react-router-dom';
 import {
   MapPin,
   Phone,
-  Mail,
   Send,
   AlertCircle,
   CheckCircle2,
   ExternalLink,
   Copy,
   Check,
-  Info,
   Globe,
 } from 'lucide-react';
 import PageMeta from '../components/PageMeta';
@@ -69,21 +67,8 @@ export default function ContactPage() {
     }
   };
 
-  const buildMailtoUrl = () => {
-    const body = [
-      `Full Name: ${form.fullName}`,
-      `Phone: ${form.phone}`,
-      `Email: ${form.email}`,
-      '',
-      form.message,
-    ].join('\n');
-    return `mailto:${ORG_INFO.email}?subject=${encodeURIComponent(
-      form.subject || 'Website Enquiry'
-    )}&body=${encodeURIComponent(body)}`;
-  };
-
   const handleCopyEnquiry = async () => {
-    const summary = `To: ${ORG_INFO.email}\nSubject: ${form.subject}\nName: ${form.fullName}\nPhone: ${form.phone}\nEmail: ${form.email}\n\n${form.message}`;
+    const summary = `Website: ${ORG_INFO.domain}\nSubject: ${form.subject}\nName: ${form.fullName}\nPhone: ${form.phone}\nEmail: ${form.email}\n\n${form.message}`;
     try {
       await navigator.clipboard.writeText(summary);
       setCopied(true);
@@ -129,21 +114,21 @@ export default function ContactPage() {
           type: 'unavailable',
           message:
             payload?.message ||
-            'MongoDB is currently unavailable. Please send your enquiry via your email client or call 7982050673.',
+            `Service is temporarily unavailable. Please copy your enquiry below or call ${ORG_INFO.phone}.`,
         });
       } else {
         setStatus({
           type: 'unavailable',
           message:
             payload?.message ||
-            'Could not reach the backend API. You can send this enquiry directly via your email app or call 7982050673.',
+            `Could not reach the backend API. Please try again or call ${ORG_INFO.phone}.`,
         });
       }
     } catch {
       setStatus({
         type: 'unavailable',
         message:
-          'Backend server is currently unreachable. Please use the direct email button below or call 7982050673.',
+          `Backend server is currently unreachable. Please try again or call ${ORG_INFO.phone}.`,
       });
     } finally {
       setSubmitting(false);
@@ -154,7 +139,7 @@ export default function ContactPage() {
     <>
       <PageMeta
         title="Contact Us"
-        description="Contact GREENS OF SOCIAL SOCIETY in Karchala, Lehrapur, District Auraiya, Uttar Pradesh. Phone: 7982050673, Email: ngogreenofsocialsociety1@gmail.com."
+        description="Contact GREENS OF SOCIAL SOCIETY in Karchala, Lehrapur, District Auraiya, Uttar Pradesh. Phone: 7982050673, Website: greensofsocialsociety.org."
       />
 
       {/* Hero */}
@@ -213,31 +198,21 @@ export default function ContactPage() {
 
             <div className="rounded-3xl border border-[#006B32]/15 bg-white p-6 shadow-xs">
               <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F28C00] text-white">
-                <Mail className="h-6 w-6" />
+                <Globe className="h-6 w-6" />
               </div>
               <h2 className="mt-4 font-display text-lg font-bold text-[#004D26]">
-                Official Email
+                Official Website
               </h2>
               <a
-                href={ORG_INFO.emailHref}
-                className="mt-2 inline-block break-all text-sm font-bold text-[#006B32] underline-offset-2 hover:text-[#F28C00] hover:underline sm:text-base"
+                href={ORG_INFO.website}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 inline-block break-all font-display text-lg font-bold text-[#006B32] underline-offset-2 hover:text-[#F28C00] hover:underline"
               >
-                {ORG_INFO.email}
+                {ORG_INFO.domain}
               </a>
-              <p className="mt-2 flex items-center gap-1.5 text-xs font-semibold text-[#004D26]">
-                <Globe className="h-3.5 w-3.5 shrink-0 text-[#F28C00]" />
-                <a
-                  href={ORG_INFO.website}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-[#F28C00] hover:underline"
-                >
-                  {ORG_INFO.domain}
-                </a>
-              </p>
-              <p className="mt-2 flex items-start gap-1.5 text-[11px] leading-relaxed text-[#24352B]/70">
-                <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#F28C00]" />
-                <span>{ORG_INFO.posterEmailNote}</span>
+              <p className="mt-1 text-xs text-[#24352B]/70">
+                Official domain for GREENS OF SOCIAL SOCIETY programs and enquiries
               </p>
             </div>
           </div>
@@ -394,13 +369,6 @@ export default function ContactPage() {
                       <p className="leading-relaxed">{status.message}</p>
                     </div>
                     <div className="flex flex-wrap gap-2.5 pl-7">
-                      <a
-                        href={buildMailtoUrl()}
-                        className="inline-flex items-center gap-1.5 rounded-full bg-[#006B32] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#004D26]"
-                      >
-                        <Mail className="h-3.5 w-3.5" />
-                        <span>Send via Email App</span>
-                      </a>
                       <button
                         type="button"
                         onClick={handleCopyEnquiry}

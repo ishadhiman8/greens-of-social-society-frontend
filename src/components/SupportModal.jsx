@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { X, ShieldCheck, Phone, Mail, ArrowRight, HeartHandshake } from 'lucide-react';
+import { X, ShieldCheck, Phone, Globe, ArrowRight, HeartHandshake } from 'lucide-react';
 import { ORG_INFO, REGISTRATIONS } from '../data/organization';
 
 export default function SupportModal({ open, onClose }) {
@@ -75,11 +75,13 @@ export default function SupportModal({ open, onClose }) {
               <span>Call {ORG_INFO.phone}</span>
             </a>
             <a
-              href={ORG_INFO.emailHref}
+              href={ORG_INFO.website}
+              target="_blank"
+              rel="noopener noreferrer"
               className="flex items-center gap-3 rounded-xl border border-[#006B32]/15 p-3 text-sm font-medium text-[#004D26] transition hover:bg-[#F4FAF3]"
             >
-              <Mail className="h-4 w-4 text-[#F28C00]" />
-              <span className="truncate">{ORG_INFO.email}</span>
+              <Globe className="h-4 w-4 text-[#F28C00]" />
+              <span className="truncate">{ORG_INFO.domain}</span>
             </a>
           </div>
 

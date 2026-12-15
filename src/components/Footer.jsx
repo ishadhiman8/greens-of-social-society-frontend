@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { MapPin, Phone, Mail, ShieldCheck, Globe } from 'lucide-react';
+import { MapPin, Phone, ShieldCheck, Globe } from 'lucide-react';
 import { ORG_INFO, REGISTRATIONS } from '../data/organization';
 
 export default function Footer() {
@@ -137,15 +137,6 @@ export default function Footer() {
                 >
                   <Phone className="h-4 w-4 shrink-0 text-[#F28C00]" />
                   <span>{ORG_INFO.phone}</span>
-                </a>
-              </li>
-              <li>
-                <a
-                  href={ORG_INFO.emailHref}
-                  className="flex items-center gap-2.5 break-all transition hover:text-[#83C900]"
-                >
-                  <Mail className="h-4 w-4 shrink-0 text-[#F28C00]" />
-                  <span>{ORG_INFO.email}</span>
                 </a>
               </li>
               <li>

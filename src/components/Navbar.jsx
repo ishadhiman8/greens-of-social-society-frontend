@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Menu, X, HeartHandshake, Phone, Mail, ChevronDown } from 'lucide-react';
+import { Menu, X, HeartHandshake, Phone, Globe, ChevronDown } from 'lucide-react';
 import { ORG_INFO } from '../data/organization';
 
 const PRIMARY_LINKS = [
@@ -64,11 +64,13 @@ export default function Navbar({ onOpenSupport }) {
               <span>{ORG_INFO.phone}</span>
             </a>
             <a
-              href={ORG_INFO.emailHref}
+              href={ORG_INFO.website}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 transition hover:text-[#83C900]"
             >
-              <Mail className="h-3.5 w-3.5 text-[#F28C00]" />
-              <span>{ORG_INFO.email}</span>
+              <Globe className="h-3.5 w-3.5 text-[#F28C00]" />
+              <span>{ORG_INFO.domain}</span>
             </a>
           </div>
         </div>
@@ -261,9 +263,14 @@ export default function Navbar({ onOpenSupport }) {
                   <Phone className="h-3.5 w-3.5 text-[#F28C00]" />
                   {ORG_INFO.phone}
                 </a>
-                <a href={ORG_INFO.emailHref} className="inline-flex items-center gap-2 font-medium text-[#004D26]">
-                  <Mail className="h-3.5 w-3.5 text-[#F28C00]" />
-                  {ORG_INFO.email}
+                <a
+                  href={ORG_INFO.website}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 font-medium text-[#004D26]"
+                >
+                  <Globe className="h-3.5 w-3.5 text-[#F28C00]" />
+                  {ORG_INFO.domain}
                 </a>
               </div>
             </div>

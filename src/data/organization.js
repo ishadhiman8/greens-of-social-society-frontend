@@ -7,13 +7,8 @@ export const ORG_INFO = {
   workingArea: 'All India',
   domain: 'greensofsocialsociety.org',
   website: 'https://greensofsocialsociety.org',
-  adminEmail: 'admin@greensofsocialsociety.in',
   phone: '7982050673',
   phoneHref: 'tel:+917982050673',
-  email: 'ngogreenofsocialsociety1@gmail.com',
-  emailHref: 'mailto:ngogreenofsocialsociety1@gmail.com',
-  posterEmailNote:
-    'An additional personal email (Jabiralivar...786@gmail.com) appears partially obscured on a promotional poster and is held pending exact spelling confirmation.',
   mapCoords: {
     lat: 26.6634,
     lng: 79.7028,
